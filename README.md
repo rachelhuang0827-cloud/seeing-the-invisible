@@ -1,26 +1,50 @@
-# Seeing the Invisible — Website Starter
+# Seeing the Invisible — The Architecture of Life & Materials
 
-A responsive, static website for **Seeing the Invisible: The Architecture of Life & Materials**.
+A responsive, multi-page static website for a long-term photography and scientific research project.
 
 ## Files
-- `index.html` — page structure and project copy
-- `styles.css` — visual design and responsive layout
-- `script.js` — mobile navigation interaction
 
-## Preview locally
-1. Unzip the folder.
-2. Open `index.html` in a browser.
-3. For a more reliable local preview, use a simple local web server (for example, VS Code's Live Server extension).
+- `index.html` — project homepage and four-topic navigation
+- `structure.html` — Why Structure Matters
+- `colors.html` — Why Do Colors Matter?
+- `topic3.html`, `topic4.html` — future-topic templates
+- `styles.css` — shared design system and responsive layout
+- `script.js` — mobile navigation and current-subtopic highlighting
+- `images/` — folders ready for original photographs
 
-## Before publishing
-1. Replace the sample Unsplash image URLs in `styles.css` with your own photographs or properly licensed images.
-2. Replace sample captions and article descriptions with your actual observations and research.
-3. Add references to scientific claims in each article. Do not publish a scientific claim without checking its source.
-4. Add a contact method only if you want one; avoid publishing your personal phone number, home address, school schedule, or other private details.
-5. Check image permissions and attribution requirements.
+## Add your own photographs
 
-## Publishing
-This is a static site and can be hosted using a static hosting provider such as GitHub Pages or Netlify. You will need an account and will need to follow the provider's current publishing instructions. A custom domain is optional.
+1. Put your image in the matching folder, such as `images/structure/`.
+2. Open the relevant topic HTML file.
+3. Find the photo placeholder and replace it with an image element, for example:
 
-## Important
-The current images are illustrative placeholders, not your own research photographs. The website describes an educational science-communication project, not a laboratory or clinical research program.
+   `<figure><img src="images/structure/leaf-veins.jpg" alt="Close-up photograph of branching veins in a leaf"><figcaption>Branching veins across a leaf surface.</figcaption></figure>`
+
+4. Add this optional styling to `styles.css`:
+
+   `figure img { width: 100%; height: auto; display: block; }`
+   `figcaption { color: var(--muted); font-size: .82rem; margin-top: .5rem; }`
+
+Use descriptive alt text and keep original image files in the appropriate folder.
+
+## Edit the content
+
+Each topic page has four subtopic articles. Every subtopic contains the same five sections: Observations, Research, Everyday Applications, Further Connections, and References. The Overview sections for the first two topics contain starter content. All other sections are intentionally marked as placeholders.
+
+To add a subtopic, duplicate one complete `<article class="subtopic">...</article>` block in the relevant topic HTML file, change its heading and unique `id`, and add a matching link in the `.side-nav`. Keep the five content sections inside the article. To rename Topic 3 or Topic 4, edit its `<title>`, page heading, and introductory text in the corresponding HTML file.
+
+## Publish with GitHub Pages
+
+1. Sign in to GitHub and create a new repository (for example, `seeing-the-invisible`).
+2. Upload the contents of this folder to the repository's root. Make sure `index.html` is at the root, not inside an extra nested folder.
+3. Open the repository's **Settings** → **Pages**.
+4. Under **Build and deployment**, choose **Deploy from a branch**.
+5. Select the `main` branch and `/ (root)` folder, then save.
+6. Wait for GitHub Pages to publish. The site address will appear in the Pages settings.
+
+## Notes
+
+- The site uses plain HTML, CSS, and a small amount of JavaScript; no build tools or frameworks are required.
+- The botanical hero artwork is a lightweight CSS illustration, not stock photography. Replace it with your own photograph when ready.
+- Research references are starting points. Cite the sources you actually consult and add publication details consistently as the project grows.
+- Preview locally by opening `index.html` in a browser.
